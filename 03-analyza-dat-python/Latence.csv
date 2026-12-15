@@ -1,0 +1,16 @@
+﻿čas;verze;tým;endpoint;latence;stav;poznámka
+01.10.2026 10:00;v1;A;/login;118 ms;200;
+01.10.2026 10:05;V1;A;/login;0 ms;200;podezřelé
+01.10.2026 10:10;v1;A;/search;0.142 s;200;jiná jednotka
+01.10.2026 10:15;v1;B;/search;;500;missing latence
+01.10.2026 10:20;v2;B;/login;96 ms;200;
+01.10.2026 10:25;v2;B;/login;101 ms;200;
+01.10.2026 10:30;v2;B;/search;210 ms;200;vysoká hodnota
+01.10.2026 10:30;v2;B;/search;210 ms;200;duplicitní řádek
+01.10.2026 10:35;v2;A;/checkout;88 ms;404;
+01.10.2026 10:40;v3;A;/checkout;-12 ms;200;neplatná hodnota
+01.10.2026 10:45;v3;C;/login;105 ms;200;
+01.10.2026 10:50;v3 ;C;/search;111 ms;200;mezera v kategorii
+01.10.2026 10:55;v3;C;/search;168 ms;500;
+01.10.2026 11:00;v3;C;/checkout;102 ms;200;
+01.10.2026 11:05;v3;C;/checkout;104 ms;200;
