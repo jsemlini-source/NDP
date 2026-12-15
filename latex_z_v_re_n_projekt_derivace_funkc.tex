@@ -1,0 +1,105 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[czech, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{czech}
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{Úvod do derivací reálných funkcí jedné proměnné}
+\author{Filip Reichl}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\vspace{0.5cm}
+
+\section{Úvod a geometrický význam derivace}
+Diferenciální počet patří mezi základní pilíře středoškolské i vysokoškolské matematiky. Umožňuje přesně popsat, jak rychle se mění hodnota funkce při malé změně její nezávislé proměnné. Zatímco \textbf{průměrná rychlost změny} odpovídá směrnici sečny grafu funkce, \textit{okamžitá rychlost změny} odpovídá směrnici tečny v daném bodě.
+
+Formálně definujeme první derivaci funkce $f$ v bodě $x_0$ jako limitu podílu přírůstku funkce a přírůstku argumentu (pokud tato limita existuje a je konečná):
+\begin{equation}
+    f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+    \label{eq:limita_derivace}
+\end{equation}
+
+Číslo $f'(x_0)$ udává směrnici tečny $k = \tan\alpha$ ke grafu funkce $y = f(x)$ v bodě $T = [x_0, f(x_0)]$. Rovnici této tečny pak zapíšeme ve tvaru:
+\begin{equation}
+    y - f(x_0) = f'(x_0) \cdot (x - x_0)
+    \label{eq:rovnice_tecny}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \framebox{\parbox{0.8\textwidth}{\centering
+        \vspace{2.5cm}
+        \textbf{Schéma tečny ke grafu kvadratické funkce} \\
+        \small\textit{Graf paraboly $f(x) = \frac{1}{2}x^2$ a její tečna $y = x - \frac{1}{2}$ v bodě $T = [1; 0{,}5]$ se směrnicí $k = f'(1) = 1$.}
+        \vspace{2.5cm}
+    }}
+    \caption{Geometrická interpretace derivace jako směrnice tečny ke grafu funkce}
+    \label{fig:tecna_graf}
+\end{figure}
+
+\section{Pravidla pro derivování a základní vzorce}
+V praxi derivaci obvykle nepočítáme přímo z definice pomocí limity~(\ref{eq:limita_derivace}), ale využíváme odvozené vzorce a algebraická pravidla. Nechť jsou $u(x)$ a $v(x)$ funkce diferencovatelné v bodě $x$ a $c \in \mathbb{R}$ je reálná konstanta:
+\begin{itemize}
+    \item \textbf{Derivace součtu a rozdílu:} $(u \pm v)' = u' \pm v'$
+    \item \textbf{Derivace násobku konstantou:} $(c \cdot u)' = c \cdot u'$
+    \item \textbf{Derivace součinu:} $(u \cdot v)' = u'v + uv'$
+    \item \textbf{Derivace podílu:} $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$ pro $v(x) \neq 0$
+    \item \textbf{Derivace složené funkce:} $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$
+\end{itemize}
+
+Nejpoužívanější elementární funkce a jejich derivace shrnuje tabulka~\ref{tab:prehled_derivaci}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Základní vzorce pro derivace elementárních funkcí}
+    \label{tab:prehled_derivaci}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Typ funkce} & \textbf{Funkce $f(x)$} & \textbf{První derivace $f'(x)$} \\
+        \midrule
+        Konstanta & $c$ & $0$ \\
+        Lineární funkce & $ax + b$ & $a$ \\
+        Mocninná funkce & $x^n$ & $n \cdot x^{n-1}$ \\
+        Druhá odmocnina & $\sqrt{x}$ & $\dfrac{1}{2\sqrt{x}}$ \\
+        Exponenciála & $e^x$ & $e^x$ \\
+        Přirozený logaritmus & $\ln(x)$ & $\dfrac{1}{x}$ \\
+        Goniometrické funkce & $\sin(x)$, $\cos(x)$ & $\cos(x)$, $-\sin(x)$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Postup při vyšetřování průběhu funkce}
+Jednou z hlavních aplikací derivací je nalezení lokálních extrémů (minim a maxim) a intervalů monotonie funkce. Postupujeme podle následujících kroků:
+\begin{enumerate}
+    \item Určíme definiční obor $D(f)$ zadané funkce.
+    \item Vypočítáme první derivaci $f'(x)$ pomocí pravidel z tabulky~\ref{tab:prehled_derivaci}.
+    \item Najdeme tzv. \textit{stacionární body}, ve kterých platí rovnice $f'(x) = 0$.
+    \item Stacionární body a body nespojitosti rozdělí definiční obor na intervaly, na nichž určíme znaménko první derivace:
+    \begin{itemize}
+        \item pokud $f'(x) > 0$, je funkce na daném intervalu \textbf{rostoucí},
+        \item pokud $f'(x) < 0$, je funkce na daném intervalu \textbf{klesající}.
+    \end{itemize}
+    \item Změna znaménka derivace ve stacionárním bodě rozhodne, zda jde o lokální maximum (z $+$ na $-$), nebo lokální minimum (z $-$ na $+$).
+\end{enumerate}
+
+\section{Závěrečné shrnutí}
+Derivace je klíčovým nástrojem matematické analýzy, který propojuje geometrickou představu tečny ke křivce (viz obrázek~\ref{fig:tecna_graf} a rovnice~\ref{eq:rovnice_tecny}) s praktickými výpočty rychlosti změny a optimalizačními úlohami. Zvládnutí základních vzorců z tabulky~\ref{tab:prehled_derivaci} a pravidel pro derivování součinu, podílu a složené funkce umožňuje analyzovat chování většiny běžných funkcí.
+
+\end{document}
